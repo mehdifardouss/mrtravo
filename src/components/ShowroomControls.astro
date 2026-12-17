@@ -1,0 +1,51 @@
+---
+const { full = false } = Astro.props as { full?: boolean };
+const finishes = [['anthracite', 'Anthracite', '#2B3238'], ['blanc', 'Blanc', '#F2F2EE'], ['bronze', 'Bronze', '#6B4F3A'], ['noir', 'Noir sablé', '#101214'], ['gris', 'Gris aluminium', '#8C979D'], ['bois', 'Effet bois', 'linear-gradient(135deg,#9A6338,#6E4026)']];
+const leds = [['#FF3D8B', 'Rose'], ['#8B5CFF', 'Violet'], ['#2F7BFF', 'Bleu'], ['#22D3EE', 'Cyan'], ['#35E08A', 'Vert'], ['#FFB547', 'Ambre'], ['#FFD9A0', 'Blanc chaud'], ['cycle', 'Arc-en-ciel animé']];
+const views = [['ensemble', 'Vue d’ensemble'], ['jardin', 'Jardin'], ['pergola', 'Pergola'], ['baie', 'Baie coulissante'], ['alu', 'Véranda aluminium'], ['bois', 'Véranda bois'], ['piscine', 'Piscine'], ['sous', 'Sous la pergola']];
+---
+<div class="ctl" data-controls aria-label="Commandes du showroom">
+  <p class="muted" data-hint style="margin:0;font-size:.92rem">Lancez le showroom pour activer les commandes.</p>
+  <fieldset><legend>Lames de la pergola</legend>
+    <label class="rng">Inclinaison <output data-out="slats">55°</output><input type="range" min="0" max="80" step="1" value="55" data-slats disabled /></label>
+    <div class="seg" role="group" aria-label="Positions des lames"><button type="button" data-slats-preset="0" disabled>Fermées</button><button type="button" data-slats-preset="40" disabled>Mi-ouvertes</button><button type="button" data-slats-preset="80" disabled>Ouvertes</button></div>
+  </fieldset>
+  <fieldset><legend>Finition de la structure</legend>
+    <div class="sw" role="group" aria-label="Finition de la pergola">{finishes.map(([id, name, bg]) => <button type="button" data-finish={id} aria-label={name} title={name} style={`background:${bg}`} disabled></button>)}</div>
+  </fieldset>
+  <fieldset><legend>Éclairage LED</legend>
+    <div class="tgl"><span id="led-l">Éclairage RGB</span><button type="button" role="switch" aria-checked="false" aria-labelledby="led-l" data-led-toggle disabled></button></div>
+    <div class="sw" role="group" aria-label="Couleur des LED">{leds.map(([c, n]) => <button type="button" data-led-color={c} aria-label={n} title={n} style={c === 'cycle' ? 'background:conic-gradient(#f33,#fd3,#3f6,#3cf,#93f,#f33)' : `background:${c}`} disabled></button>)}</div>
+    <label class="rng">Couleur personnalisée<input type="color" value="#ffd9a0" data-led-custom disabled aria-label="Couleur personnalisée des LED" /></label>
+    <label class="rng">Luminosité <output data-out="b">70 %</output><input type="range" min="10" max="100" value="70" data-led-b disabled /></label>
+  </fieldset>
+  <fieldset><legend>Stores latéraux motorisés</legend>
+    <div class="seg" role="group" aria-label="Store gauche"><button type="button" disabled data-curtain="L" data-open="1">Gauche : ouvrir</button><button type="button" disabled data-curtain="L" data-open="0">fermer</button></div>
+    <div class="seg" role="group" aria-label="Store droit"><button type="button" disabled data-curtain="R" data-open="1">Droit : ouvrir</button><button type="button" disabled data-curtain="R" data-open="0">fermer</button></div>
+    <div class="seg" role="group" aria-label="Les deux stores"><button type="button" disabled data-curtain="B" data-open="1">Tout ouvrir</button><button type="button" disabled data-curtain="B" data-open="0">Tout fermer</button></div>
+  </fieldset>
+  <fieldset><legend>Ambiance</legend>
+    <div class="seg" role="group" aria-label="Moment de la journée"><button type="button" data-time="jour" disabled>Jour</button><button type="button" data-time="soiree" disabled>Soirée</button><button type="button" data-time="nuit" disabled>Nuit</button></div>
+  </fieldset>
+  {full && (<>
+  <fieldset><legend>Baie vitrée coulissante</legend>
+    <div class="seg" role="group" aria-label="Baie coulissante"><button type="button" disabled data-slide="main" data-open="1">Ouvrir</button><button type="button" disabled data-slide="main" data-open="0">Fermer</button></div>
+    <div class="sw" role="group" aria-label="Cadre de la baie">{finishes.map(([id, name, bg]) => <button type="button" data-sfin="main" data-v={id} aria-label={name} title={name} style={`background:${bg}`} disabled></button>)}</div>
+  </fieldset>
+  <fieldset><legend>Véranda aluminium</legend>
+    <div class="seg" role="group" aria-label="Véranda aluminium"><button type="button" disabled data-slide="alu" data-open="1">Ouvrir</button><button type="button" disabled data-slide="alu" data-open="0">Fermer</button></div>
+    <div class="sw" role="group" aria-label="Couleur du cadre">{finishes.slice(0, 5).map(([id, name, bg]) => <button type="button" data-sfin="alu" data-v={id} aria-label={name} title={name} style={`background:${bg}`} disabled></button>)}</div>
+  </fieldset>
+  <fieldset><legend>Véranda bois</legend>
+    <div class="seg" role="group" aria-label="Véranda bois"><button type="button" disabled data-slide="wood" data-open="1">Ouvrir</button><button type="button" disabled data-slide="wood" data-open="0">Fermer</button></div>
+    <div class="sw" role="group" aria-label="Finition du bois"><button type="button" data-sfin="wood" data-v="chene" aria-label="Chêne clair" title="Chêne clair" style="background:linear-gradient(135deg,#E6C7A0,#C99A66)" disabled></button><button type="button" data-sfin="wood" data-v="naturel" aria-label="Naturel" title="Naturel" style="background:linear-gradient(135deg,#9A6338,#6E4026)" disabled></button><button type="button" data-sfin="wood" data-v="noyer" aria-label="Noyer" title="Noyer" style="background:linear-gradient(135deg,#6B4A36,#3E2A1E)" disabled></button></div>
+  </fieldset>
+  <fieldset><legend>Vitrage</legend>
+    <div class="seg" role="group" aria-label="Type de vitrage"><button type="button" data-glass="clair" disabled>Clair</button><button type="button" data-glass="teinte" disabled>Teinté</button></div>
+  </fieldset>
+  <fieldset><legend>Vues</legend>
+    <div class="seg" style="flex-wrap:wrap" role="group" aria-label="Points de vue">{views.map(([id, n]) => <button type="button" style="flex:1 1 45%;border-left:0" data-view={id} disabled>{n}</button>)}</div>
+  </fieldset>
+  </>)}
+  <button type="button" class="btn btn--line" data-reset disabled style="color:var(--ink);border-color:var(--k)">Réinitialiser la configuration</button>
+</div>

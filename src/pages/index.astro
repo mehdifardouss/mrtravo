@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import { solutions } from '../data/solutions';
+const feat = solutions.slice(0, 7);
+---
+<Base title="Pergolas, vérandas et vitrage panoramique sur mesure" path="/" description="MRTRAVO conçoit des pergolas bioclimatiques, vérandas, vitrage panoramique coulissant et menuiserie en aluminium et en bois. Explorez le showroom 3D et configurez votre pergola.">
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div>
+        <p class="eyebrow">Architecture extérieure</p>
+        <h1>Pergolas, vérandas et vitrage <em>sur mesure</em></h1>
+        <p class="lead">MRTRAVO conçoit des solutions d’aménagement extérieur en aluminium et en bois : pergolas bioclimatiques, vérandas, baies coulissantes, stores motorisés et menuiserie.</p>
+        <div class="hero__cta">
+          <a class="btn btn--y" href="/showroom-3d/">Explorer le showroom 3D</a>
+          <a class="btn btn--line" href="/configurateur/">Configurer ma pergola</a>
+        </div>
+      </div>
+      <Art kind="hero" />
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="eyebrow">Nos solutions</p>
+      <h2 style="max-width:18ch">Tout l’espace extérieur, pensé comme un ensemble</h2>
+      <div class="grid grid--sol" style="margin-top:2.5rem">
+        {feat.map((s, i) => (
+          <a class:list={['card', i === 0 && 'card--big', i === 3 && 'card--wide']} href={`/solutions/${s.slug}/`} data-reveal>
+            <span class="tag">{s.material === 'mixte' ? 'Aluminium · Bois' : s.material}</span>
+            <h3>{s.title}</h3><p>{s.short}</p><span class="more">Découvrir</span>
+          </a>
+        ))}
+        <a class="card card--wide" href="/solutions/" data-reveal><span class="tag">Et aussi</span><h3>Menuiserie et aménagement</h3><p>Menuiserie aluminium, menuiserie bois et aménagement extérieur personnalisé.</p><span class="more">Voir toutes les solutions</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap cols2">
+      <div data-reveal>
+        <p class="eyebrow">Showroom 3D</p>
+        <h2>Manipulez une pergola avant de demander un devis</h2>
+        <p class="lead muted">Orientez les lames, allumez les LED, fermez les stores, ouvrez une baie coulissante ou une véranda, passez du jour à la nuit.</p>
+        <p class="muted">Le showroom est une illustration interactive : il ne présente pas de réalisations réelles. Il se charge uniquement lorsque vous le lancez.</p>
+        <a class="btn btn--y" href="/showroom-3d/">Lancer le showroom</a>
+      </div>
+      <div data-reveal><Art kind="poster" /></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="band" data-reveal>
+        <div><p class="eyebrow" style="color:var(--dmuted)">Votre projet</p><h2>Du configurateur à la demande de devis</h2>
+          <p class="muted" style="color:var(--dmuted)">Composez votre pergola, puis joignez la configuration à votre demande : elle est enregistrée dans le formulaire.</p></div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap"><a class="btn btn--y" href="/devis/">Demander un devis</a><a class="btn btn--line" href="/configurateur/">Ouvrir le configurateur</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

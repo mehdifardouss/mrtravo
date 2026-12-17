@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { company, legalComplete } from '../data/company';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Confidentialité', href: '/politique-de-confidentialite/' }];
+---
+<Base title="Politique de confidentialité" path="/politique-de-confidentialite/" crumbs={crumbs} noindex={!legalComplete} description="Politique de confidentialité du site MRTRAVO : données collectées par les formulaires et leur utilisation.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><h1>Politique de confidentialité</h1></section>
+  <section class="wrap" style="padding-bottom:var(--s6);max-width:52rem">
+    {!legalComplete && <div class="notice"><strong>Texte à valider avant la mise en ligne.</strong> Ce modèle doit être relu et complété avec les informations réelles de l’entreprise (et validé par un conseil juridique).</div>}
+    <h2 style="font-size:1.4rem">Données collectées</h2><p>Les formulaires de contact et de demande de devis collectent les informations que vous saisissez : nom, prénom, email, téléphone, ville, description du projet et configuration éventuelle.</p>
+    <h2 style="font-size:1.4rem">Utilisation</h2><p>Ces informations servent uniquement à répondre à votre demande. Elles ne sont pas vendues.</p>
+    <h2 style="font-size:1.4rem">Configuration enregistrée sur votre appareil</h2><p>Le configurateur peut enregistrer votre dernière configuration dans le stockage local de votre navigateur, afin de la joindre à un devis. Elle n’est pas envoyée sans votre action.</p>
+    <h2 style="font-size:1.4rem">Vos droits</h2><p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données en contactant {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : '[ADRESSE DE CONTACT À COMPLÉTER]'}.</p>
+  </section>
+</Base>

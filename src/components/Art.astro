@@ -1,0 +1,19 @@
+---
+// Illustration vectorielle (aucune photo) : pergola à lames orientables. Décorative.
+const { kind = 'hero' } = Astro.props;
+---
+{kind === 'hero' ? (
+<svg class="hero__art" viewBox="0 0 520 440" role="img" aria-label="Illustration d’une pergola à lames orientables devant une baie vitrée">
+  <circle cx="420" cy="70" r="34" fill="#D6A52A"/>
+  <g fill="none" stroke="#92999F" stroke-width="2"><rect x="40" y="170" width="440" height="220"/><path d="M40 390h440"/><path d="M150 170v220M260 170v220M370 170v220" stroke-opacity=".45"/></g>
+  <g fill="#F7F7F5"><rect x="60" y="150" width="20" height="240"/><rect x="440" y="150" width="20" height="240"/><rect x="48" y="138" width="424" height="16"/></g>
+  <g fill="#D6A52A">{Array.from({ length: 9 }).map((_, i) => <rect class="louvre" x={58 + i * 45.5} y="114" width="40" height="10" rx="5" style={`animation-delay:${i * 0.12}s`} />)}</g>
+  <g stroke="#D6A52A" stroke-width="3" stroke-linecap="round"><path d="M74 160h372" stroke-dasharray="2 14"/></g>
+  <path d="M0 392h520" stroke="#92999F" stroke-width="2"/>
+</svg>
+) : (
+<svg viewBox="0 0 800 450" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#92999F" stroke-width="1.5" opacity=".7">
+  <path d="M0 360h800"/><rect x="120" y="170" width="560" height="190"/><path d="M260 170v190M400 170v190M540 170v190"/>
+  <path d="M90 150h620M110 150v210M690 150v210"/>{Array.from({ length: 12 }).map((_, i) => <path d={`M${110 + i * 48} 128l30 -10`} />)}
+  <circle cx="650" cy="70" r="30" stroke="#D6A52A"/></g></svg>
+)}

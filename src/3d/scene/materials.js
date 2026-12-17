@@ -1,0 +1,68 @@
+import * as THREE from 'three';
+import { tex as T, noise as nz, radial, mat, finishMat } from '../core/util.js';
+
+/** Textures procédurales et matériaux PBR partagés par toute la scène. */
+export function buildMaterials(ctx) {
+  const t = (ctx.tex = {}), m = (ctx.mats = {});
+  const pv = (g, w, h) => { g.fillStyle = '#BDBBB5'; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const x = Math.random() * w, y = Math.random() * h, r = 18 + Math.random() * 50, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${Math.random() < .5 ? '90,90,88' : '230,228,222'},.18)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } nz(g, w, h, 2500, .1); };
+  t.plaster = T(128, 128, (g, w, h) => { g.fillStyle = '#EFE8DB'; g.fillRect(0, 0, w, h); nz(g, w, h, 1100, .07); }, 8, 4);
+  t.lime = T(256, 256, (g, w, h) => { g.fillStyle = '#E4DCCB'; g.fillRect(0, 0, w, h); for (let i = 0; i < 30; i++) { const x = Math.random() * w, y = Math.random() * h, r = 20 + Math.random() * 60, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${Math.random() < .5 ? '150,135,110' : '255,250,238'},.22)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } g.strokeStyle = 'rgba(90,80,64,.5)'; g.lineWidth = 2; g.strokeRect(0, 0, w, h); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); nz(g, w, h, 2400, .08); }, 8, 2);
+  t.wood = T(256, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#7A4A28'); gr.addColorStop(.5, '#8D5A33'); gr.addColorStop(1, '#74452A'); g.fillStyle = gr; g.fillRect(0, 0, w, h); for (let i = 0; i < 150; i++) { const x = Math.random() * w; g.strokeStyle = `rgba(${Math.random() < .5 ? '40,20,8' : '170,120,70'},${.1 + Math.random() * .25})`; g.lineWidth = .6 + Math.random() * 1.6; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 6, h * .3, x - 6, h * .6, x + 3, h); g.stroke(); } nz(g, w, h, 800, .08); });
+  t.deck = T(256, 256, (g, w, h) => { for (let i = 0; i < 10; i++) { const v = Math.random() * 22 | 0; g.fillStyle = `rgb(${128 + v},${112 + v},${98 + v})`; g.fillRect(0, i * 25.6, w, 25.6); for (let k = 0; k < 14; k++) { g.fillStyle = `rgba(50,38,28,${Math.random() * .25})`; g.fillRect(Math.random() * w, i * 25.6 + Math.random() * 24, 40 + Math.random() * 90, 1); } g.fillStyle = 'rgba(30,22,16,.7)'; g.fillRect(0, i * 25.6, w, 1.6); g.fillRect(Math.random() * w, i * 25.6, 1.6, 25.6); } nz(g, w, h, 1200, .07); }, 5, 2.7);
+  t.slab = T(256, 256, pv, 1, 1); t.apron = T(256, 256, pv, 4, 3);
+  t.lou = T(64, 64, (g, w, h) => { g.fillStyle = '#2B2F33'; g.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { g.fillStyle = '#15171A'; g.fillRect(0, i * 8 + 6, w, 2); g.fillStyle = '#3C4248'; g.fillRect(0, i * 8, w, 1); } }, 1, 7);
+  t.lawn = T(256, 256, (g, w, h) => { g.fillStyle = '#4F7E3E'; g.fillRect(0, 0, w, h); for (let i = 0; i < 3600; i++) { g.fillStyle = `rgba(${40 + Math.random() * 60 | 0},${100 + Math.random() * 60 | 0},45,.4)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 5); } }, 105, 105);
+  t.leaf = T(128, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#4C8A3C'); gr.addColorStop(1, '#2E6A2A'); g.fillStyle = gr; g.beginPath(); g.moveTo(64, 126); g.bezierCurveTo(8, 92, 10, 34, 64, 3); g.bezierCurveTo(118, 34, 120, 92, 64, 126); g.fill(); g.strokeStyle = 'rgba(190,230,150,.55)'; g.lineWidth = 2; g.beginPath(); g.moveTo(64, 126); g.lineTo(64, 10); g.stroke(); for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(64, 100 - i * 16); g.lineTo(26 + i * 3, 76 - i * 14); g.moveTo(64, 100 - i * 16); g.lineTo(102 - i * 3, 76 - i * 14); g.stroke(); } });
+  t.foli = T(128, 128, (g) => { for (let i = 0; i < 18; i++) { const x = 64 + (Math.random() - .5) * 74, y = 64 + (Math.random() - .5) * 74, a = Math.random() * 6.283, l = 20 + Math.random() * 18, wd = 6 + Math.random() * 5; g.save(); g.translate(x, y); g.rotate(a); const gr = g.createLinearGradient(0, -l, 0, l); gr.addColorStop(0, `hsl(${86 + Math.random() * 28},52%,${26 + Math.random() * 16}%)`); gr.addColorStop(1, `hsl(${96 + Math.random() * 20},46%,${15 + Math.random() * 10}%)`); g.fillStyle = gr; g.beginPath(); g.moveTo(0, -l); g.quadraticCurveTo(wd, 0, 0, l); g.quadraticCurveTo(-wd, 0, 0, -l); g.fill(); g.restore(); } });
+  t.banana = T(128, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#2F6A2C'); gr.addColorStop(.5, '#4B8C3A'); gr.addColorStop(1, '#2F6A2C'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(20,60,20,.35)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.moveTo(64, i * 6.4); g.lineTo(i % 2 ? 0 : w, i * 6.4 - 30); g.stroke(); } g.strokeStyle = 'rgba(210,235,160,.7)'; g.lineWidth = 3; g.beginPath(); g.moveTo(64, 0); g.lineTo(64, h); g.stroke(); });
+  t.trunk = T(128, 256, (g, w, h) => { g.fillStyle = '#7B6244'; g.fillRect(0, 0, w, h); for (let r = 0; r < 14; r++) for (let c = 0; c < 4; c++) { const x = c * 32 + (r % 2 ? 16 : 0), y = r * 18 + 9; g.fillStyle = `rgba(${60 + Math.random() * 30 | 0},44,26,.85)`; g.beginPath(); g.moveTo(x, y - 9); g.lineTo(x + 14, y); g.lineTo(x, y + 9); g.lineTo(x - 14, y); g.closePath(); g.fill(); g.strokeStyle = 'rgba(190,160,110,.35)'; g.stroke(); } nz(g, w, h, 1500, .12); }, 3, 4);
+  t.bark = T(64, 128, (g, w, h) => { g.fillStyle = '#5A4632'; g.fillRect(0, 0, w, h); for (let i = 0; i < 46; i++) { const x = Math.random() * w; g.strokeStyle = `rgba(${Math.random() < .5 ? '25,18,12' : '120,96,70'},${.2 + Math.random() * .4})`; g.lineWidth = 1 + Math.random() * 2.4; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + 5, h * .3, x - 5, h * .6, x + 2, h); g.stroke(); } nz(g, w, h, 500, .1); }, 2, 5);
+  t.water = T(256, 256, (g, w, h) => { g.fillStyle = '#808080'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; for (let i = 0; i < 34; i++) { g.beginPath(); g.arc(Math.random() * w, Math.random() * h, 6 + Math.random() * 18, 0, Math.PI); g.stroke(); } }, 3, 1.4);
+  t.cloth = T(128, 128, (g, w, h) => { g.fillStyle = '#E9E0CF'; g.fillRect(0, 0, w, h); for (let i = 0; i < 128; i += 2) { g.fillStyle = `rgba(120,100,70,${.05 + Math.random() * .08})`; g.fillRect(i, 0, 1, h); g.fillRect(0, i, w, 1); } nz(g, w, h, 900, .06); }, 24, 5);
+  t.strip = T(8, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  t.glow = T(64, 64, (g) => radial(g, 64, 1, 0, '255,255,255'));
+  t.ao = T(64, 64, (g) => radial(g, 64, .55, 0, '0,0,0'));
+  t.cloud = T(256, 128, (g) => { for (let i = 0; i < 22; i++) { const x = 40 + Math.random() * 176, y = 44 + Math.random() * 40, r = 22 + Math.random() * 30, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } });
+  t.stone = T(256, 256, (g, w, h) => { g.fillStyle = '#CDB58E'; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const x = Math.random() * w, y = Math.random() * h, r = 18 + Math.random() * 50, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${Math.random() < .5 ? '130,108,78' : '240,225,195'},.25)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } g.strokeStyle = 'rgba(80,64,44,.55)'; g.lineWidth = 2; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(0, k * 64); g.lineTo(w, k * 64); g.stroke(); g.beginPath(); g.moveTo((k % 2) * 64 + k * 40, k * 64); g.lineTo((k % 2) * 64 + k * 40, k * 64 + 64); g.stroke(); } nz(g, w, h, 2200, .09); }, 5, 2);
+  t.garage = T(128, 128, (g, w, h) => { for (let i = 0; i < 8; i++) { const v = Math.random() * 18 | 0; g.fillStyle = `rgb(${150 + v},${105 + v},${68 + v})`; g.fillRect(0, i * 16, w, 16); g.fillStyle = 'rgba(30,18,8,.7)'; g.fillRect(0, i * 16, w, 2); } nz(g, w, h, 500, .1); });
+  const brand = (col) => T(512, 128, (g, w, h) => { g.font = `800 ${h * .62 | 0}px system-ui,Arial,sans-serif`; g.textBaseline = 'middle'; const s = 'MRTRAVO', sp = h * .05; let W = h * .22, x; for (const ch of s) W += g.measureText(ch).width + sp; x = (w - W) / 2; g.fillStyle = col; for (const ch of s) { g.fillText(ch, x, h * .5); x += g.measureText(ch).width + sp; } g.fillStyle = '#D6A52A'; g.beginPath(); g.arc(x + h * .06, h * .5 + h * .2, h * .07, 0, 6.283); g.fill(); });
+  t.brandL = brand('#F7F7F5'); t.brandD = brand('rgba(35,35,35,.62)');
+  t.moon = T(128, 128, (g, w, h) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 60); r.addColorStop(0, 'rgba(240,244,255,1)'); r.addColorStop(.9, 'rgba(215,225,245,1)'); r.addColorStop(1, 'rgba(215,225,245,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(150,160,185,.28)'; g.beginPath(); g.arc(30 + Math.random() * 68, 30 + Math.random() * 68, 3 + Math.random() * 9, 0, 6.3); g.fill(); } });
+
+  const S = THREE.MeshStandardMaterial, add = THREE.AdditiveBlending;
+  m.plaster = mat(0, .95, 0, t.plaster, .5); m.lime = mat(0, .85, 0, t.lime, .5);
+  m.dark = new S({ color: 0x16191C, roughness: .4, metalness: .7 });
+  m.fm = finishMat(t.wood, '#2B3238'); m.slM = finishMat(t.wood, '#16191C'); m.avM = finishMat(t.wood, '#2B3238'); m.wvM = finishMat(t.wood, 'wood');
+  m.wk = mat(0x9C7C50, .85); m.cu = mat(0xE8E6E0, .95); m.tw = mat(0xB88B5A, .7); m.trM = mat(0x6B5744, .95);
+  m.deck = mat(0, .7, 0, t.deck, .5); m.slab = mat(0, .9, 0, t.slab, .4); m.apron = mat(0, .9, 0, t.apron); m.lawn = mat(0, 1, 0, t.lawn);
+  m.stone = mat(0, .92, 0, t.stone, .6); m.garM = mat(0, .7, 0, t.garage, .5); m.louM = mat(0, .8, 0, t.lou);
+  m.intM = new S({ color: 0xEFE6D6, roughness: .9, emissive: 0xFFB866, emissiveIntensity: .05 });
+  m.lampM = new S({ color: 0xC9A66B, roughness: .9, emissive: 0xFFC27A, emissiveIntensity: .1 });
+  m.curtM = new S({ color: 0xEDE3CF, roughness: 1, emissive: 0xFFC27A, emissiveIntensity: 0 });
+  m.wg = new S({ color: 0x2F4650, roughness: .06, metalness: .5, emissive: 0xFFC27A, emissiveIntensity: 0 });
+  m.gl = new S({ color: 0xA7C7CF, roughness: .03, metalness: .5, transparent: true, opacity: .28, depthWrite: false, side: THREE.DoubleSide });
+  m.bal = new S({ color: 0xBFD8DC, roughness: .03, metalness: .2, transparent: true, opacity: .25, depthWrite: false });
+  m.trunkM = mat(0, .95, 0, t.trunk, .8); m.barkM = mat(0, .95, 0, t.bark, .8);
+  m.frM = new S({ vertexColors: true, roughness: .6, side: THREE.DoubleSide });
+  m.leafM = new S({ map: t.leaf, alphaTest: .45, side: THREE.DoubleSide, roughness: .7 });
+  m.leafD = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t.leaf, alphaTest: .45 });
+  m.folM = new S({ map: t.foli, alphaTest: .5, side: THREE.DoubleSide, roughness: .75 });
+  m.folD = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t.foli, alphaTest: .5 });
+  m.banM = new S({ map: t.banana, side: THREE.DoubleSide, roughness: .6 });
+  m.spM = new THREE.SpriteMaterial({ map: t.glow, color: 0xFFC27A, transparent: true, blending: add, depthWrite: false, opacity: 0 });
+  m.spC = new THREE.SpriteMaterial({ map: t.glow, color: 0x4FD8E8, transparent: true, blending: add, depthWrite: false, opacity: 0 });
+  m.gM = new THREE.MeshBasicMaterial({ map: t.glow, color: 0xFFC27A, transparent: true, blending: add, depthWrite: false, opacity: 0 });
+  m.lampE = new THREE.MeshBasicMaterial({ color: 0xFFD590 });
+  m.wl = new THREE.MeshBasicMaterial({ color: 0xFFD590, transparent: true, opacity: 0 });
+  m.ao = new THREE.MeshBasicMaterial({ map: t.ao, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  m.cM = new THREE.SpriteMaterial({ map: t.cloud, transparent: true, depthWrite: false, fog: false, opacity: .9 });
+  m.ledM = new S({ color: 0x101214, roughness: .4, emissive: 0x000000, emissiveIntensity: 1 });
+  m.glowM = new THREE.MeshBasicMaterial({ map: t.strip, color: 0x000000, transparent: true, blending: add, depthWrite: false, side: THREE.DoubleSide });
+  m.railM = mat(0x2B3238, .4, .6);
+  m.wt = new THREE.MeshPhysicalMaterial({ color: 0x2FB4C6, roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, bumpMap: t.water, bumpScale: .7, emissive: 0x1E8CA6, emissiveIntensity: .12 });
+  m.brL = new THREE.MeshBasicMaterial({ map: t.brandL, transparent: true });
+  m.brD = new THREE.MeshBasicMaterial({ map: t.brandD, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 });
+  m.cloth = new S({ map: t.cloth, bumpMap: t.cloth, bumpScale: .5, roughness: 1, side: THREE.DoubleSide });
+  m.cream = mat(0xE6DDCB, 1); m.oak = mat(0xD9C6A5, .55); m.rug = mat(0xCFC3AE, 1); m.black = mat(0x3A3F44, .5, .3);
+  m.pot = mat(0x8A5B3C, .9);
+}

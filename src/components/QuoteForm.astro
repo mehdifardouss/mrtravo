@@ -1,0 +1,32 @@
+---
+import { PRODUCTS } from '../lib/validate.js';
+import { solutions } from '../data/solutions';
+import { company } from '../data/company';
+const { kind = 'devis' } = Astro.props as { kind?: 'devis' | 'contact' };
+const label: Record<string, string> = Object.fromEntries(solutions.map((s) => [s.product, s.title]));
+label.autre = 'Autre projet';
+const isDevis = kind === 'devis';
+---
+<form class="form" data-quote data-kind={kind} data-email={company.email ?? ''} novalidate>
+  <div class="status status--ok" role="status" data-ok hidden></div>
+  <div class="status status--ko" role="alert" data-ko hidden></div>
+  <div class="row">
+    <div class="fld"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" required aria-describedby="e-nom" /><div class="err" id="e-nom"></div></div>
+    {isDevis && <div class="fld"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required aria-describedby="e-prenom" /><div class="err" id="e-prenom"></div></div>}
+  </div>
+  <div class="row">
+    <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" /><div class="err" id="e-email"></div></div>
+    {isDevis && <div class="fld"><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" required aria-describedby="e-telephone" /><div class="err" id="e-telephone"></div></div>}
+  </div>
+  {isDevis && <div class="row">
+    <div class="fld"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2" required aria-describedby="e-ville" /><div class="err" id="e-ville"></div></div>
+    <div class="fld"><label for="produit">Produit recherché</label><select id="produit" name="produit" required aria-describedby="e-produit"><option value="">Choisir…</option>{PRODUCTS.map((p) => <option value={p}>{label[p]}</option>)}</select><div class="err" id="e-produit"></div></div>
+  </div>}
+  {isDevis && <div class="fld"><label for="dimensions">Dimensions approximatives (facultatif)</label><input id="dimensions" name="dimensions" placeholder="Ex. largeur × profondeur" /></div>}
+  <div class="fld"><label for="message">{isDevis ? 'Description du projet' : 'Votre message'}</label><textarea id="message" name="message" required aria-describedby="e-message"></textarea><div class="err" id="e-message"></div></div>
+  {isDevis && <div class="fld" data-cfg hidden><label for="configuration">Configuration jointe</label><textarea id="configuration" name="configuration" readonly rows="6"></textarea></div>}
+  <div class="hp" aria-hidden="true"><label>Ne pas remplir<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="fld"><div class="chk"><input id="consentement" name="consentement" type="checkbox" required aria-describedby="e-consentement" /><label for="consentement">J’accepte que ces informations soient utilisées pour répondre à ma demande. Voir la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</label></div><div class="err" id="e-consentement"></div></div>
+  <button class="btn btn--y" type="submit">{isDevis ? 'Envoyer ma demande de devis' : 'Envoyer le message'}</button>
+</form>
+<script>import '../scripts/quote.js';</script>

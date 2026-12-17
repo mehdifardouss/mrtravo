@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { company, telHref, waHref } from '../data/company';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Contact', href: '/contact/' }];
+const has = company.phone || company.email || company.address || waHref;
+---
+<Base title="Contact" path="/contact/" crumbs={crumbs} description="Contactez MRTRAVO pour une question sur les pergolas, vérandas, vitrage panoramique ou menuiserie.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><p class="eyebrow">Contact</p><h1>Nous contacter</h1><p class="lead muted">Une question avant de demander un devis ? Écrivez-nous.</p></section>
+  <section class="wrap cols2" style="padding-bottom:var(--s6)">
+    <QuoteForm kind="contact" />
+    <div>
+      {has ? (<ul class="list">
+        {company.phone && <li>Téléphone : <a href={telHref!}>{company.phone}</a></li>}
+        {waHref && <li><a href={waHref} rel="noopener">Écrire sur WhatsApp</a></li>}
+        {company.email && <li>Email : <a href={`mailto:${company.email}`}>{company.email}</a></li>}
+        {company.address && <li>{company.address}</li>}</ul>) : <p class="muted">Utilisez le formulaire pour nous écrire. Pour un projet précis, la <a href="/devis/">demande de devis</a> est la voie la plus directe.</p>}
+    </div>
+  </section>
+</Base>

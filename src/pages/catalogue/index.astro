@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { solutions } from '../../data/solutions';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Catalogue', href: '/catalogue/' }];
+const fam = [['pergola', 'Pergolas'], ['veranda', 'Vérandas'], ['vitrage', 'Vitrage'], ['stores', 'Stores'], ['menuiserie', 'Menuiserie'], ['amenagement', 'Aménagement']];
+---
+<Base title="Catalogue des solutions" path="/catalogue/" crumbs={crumbs} description="Parcourez les solutions MRTRAVO par matériau et par famille : pergolas, vérandas, vitrage, stores, menuiserie et aménagement extérieur.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><p class="eyebrow">Catalogue</p><h1>Catalogue des solutions</h1>
+    <p class="lead muted">Filtrez par matériau ou par famille. Les fiches produits détaillées seront ajoutées avec les références réelles de l’entreprise.</p></section>
+  <section class="wrap sec--tight" data-catalogue style="padding-bottom:var(--s6)">
+    <div class="filters" role="group" aria-label="Filtres">
+      <input class="search" type="search" placeholder="Rechercher une solution" aria-label="Rechercher une solution" />
+      {[['tous', 'Tous matériaux'], ['aluminium', 'Aluminium'], ['bois', 'Bois']].map(([v, n]) => <button class="chip" type="button" data-filter="mat" data-value={v} aria-pressed={v === 'tous'}>{n}</button>)}
+    </div>
+    <div class="filters" role="group" aria-label="Familles">
+      <button class="chip" type="button" data-filter="fam" data-value="tous" aria-pressed="true">Toutes familles</button>
+      {fam.map(([v, n]) => <button class="chip" type="button" data-filter="fam" data-value={v} aria-pressed="false">{n}</button>)}
+      <span class="muted" data-count aria-live="polite" style="margin-left:auto"></span>
+    </div>
+    <div class="grid grid--sol">
+      {solutions.map((s) => <a class="card card--wide" data-card data-material={s.material} data-family={s.family} href={`/solutions/${s.slug}/`}><span class="tag">{s.material === 'mixte' ? 'Aluminium · Bois' : s.material}</span><h2 style="font-size:1.3rem;margin:0">{s.title}</h2><p>{s.short}</p><span class="more">Découvrir</span></a>)}
+    </div>
+    <p data-empty hidden class="notice">Aucune solution ne correspond à ces filtres.</p>
+  </section>
+  <script>import '../../scripts/catalogue.js';</script>
+</Base>

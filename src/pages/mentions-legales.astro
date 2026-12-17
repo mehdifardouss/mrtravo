@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { company, legalComplete } from '../data/company';
+const L = company.legal; const v = (x: string | null) => x ?? '[À COMPLÉTER]';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Mentions légales', href: '/mentions-legales/' }];
+---
+<Base title="Mentions légales" path="/mentions-legales/" crumbs={crumbs} noindex={!legalComplete} description="Mentions légales du site MRTRAVO : éditeur, hébergement, propriété intellectuelle et information sur les visuels 3D du site.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><h1>Mentions légales</h1></section>
+  <section class="wrap" style="padding-bottom:var(--s6);max-width:52rem">
+    {!legalComplete && <div class="notice"><strong>Page à compléter avant la mise en ligne.</strong> Renseignez les informations réelles dans <code>src/data/company.ts</code>.</div>}
+    <h2 style="font-size:1.4rem">Éditeur du site</h2>
+    <ul class="list"><li>Raison sociale : {v(L.raisonSociale)}</li><li>Forme juridique : {v(L.formeJuridique)}</li><li>Capital : {v(L.capital)}</li><li>Registre du commerce : {v(L.registreCommerce)}</li><li>Identifiant fiscal : {v(L.identifiantFiscal)}</li><li>Siège : {v(L.siege)}</li><li>Responsable de la publication : {v(L.responsablePublication)}</li></ul>
+    <h2 style="font-size:1.4rem">Hébergement</h2><p>{v(L.hebergeur)}</p>
+    <h2 style="font-size:1.4rem">Propriété intellectuelle</h2><p>Les contenus de ce site (textes, visuels, modèles 3D) sont protégés. Toute reproduction sans autorisation est interdite.</p>
+    <h2 style="font-size:1.4rem">Visuels</h2><p>Les visuels 3D et illustrations du site sont interactifs et illustratifs : ils ne représentent pas des réalisations de l’entreprise.</p>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { projects } from '../../data/projects';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Réalisations', href: '/realisations/' }];
+---
+<Base title="Réalisations" path="/realisations/" crumbs={crumbs} noindex={projects.length === 0} description="Réalisations MRTRAVO : pergolas, vérandas, vitrage et menuiserie installés chez nos clients.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><p class="eyebrow">Réalisations</p><h1>Réalisations</h1></section>
+  <section class="wrap" style="padding-bottom:var(--s6)">
+    {projects.length === 0 ? (
+      <div class="notice"><p style="margin:0"><strong>Les réalisations seront publiées ici.</strong> Cette page présentera uniquement des projets réels, avec l’accord de leurs propriétaires. En attendant, explorez le <a href="/showroom-3d/">showroom 3D</a> (illustration) ou <a href="/devis/">demandez un devis</a>.</p></div>
+    ) : (
+      <div class="grid grid--sol">{projects.map((p) => <article class="card card--wide"><h2 style="font-size:1.3rem;margin:0">{p.title}</h2><p>{p.summary}</p></article>)}</div>
+    )}
+  </section>
+</Base>

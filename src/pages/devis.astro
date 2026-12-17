@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Demande de devis', href: '/devis/' }];
+---
+<Base title="Demande de devis" path="/devis/" crumbs={crumbs} description="Demandez un devis pour votre pergola, véranda, baie coulissante ou menuiserie. Joignez la configuration réalisée dans le configurateur 3D.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><p class="eyebrow">Devis</p><h1>Demande de devis</h1>
+    <p class="lead muted">Décrivez votre projet. Si vous avez utilisé le configurateur, votre configuration est ajoutée automatiquement.</p></section>
+  <section class="wrap" style="padding-bottom:var(--s6);max-width:52rem"><QuoteForm kind="devis" /></section>
+</Base>

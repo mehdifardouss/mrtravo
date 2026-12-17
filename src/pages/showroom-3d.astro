@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Art from '../components/Art.astro';
+import ShowroomControls from '../components/ShowroomControls.astro';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Showroom 3D', href: '/showroom-3d/' }];
+---
+<Base title="Showroom 3D : pergola, vérandas et baies coulissantes" path="/showroom-3d/" crumbs={crumbs} description="Explorez en 3D une propriété avec pergola bioclimatique, véranda aluminium, véranda bois et baie coulissante. Réglez les lames, les LED, les stores, les finitions et l’ambiance jour ou nuit.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead" style="padding-bottom:1.5rem"><p class="eyebrow">Showroom</p><h1>Showroom 3D</h1>
+    <p class="lead muted">Une propriété contemporaine pour manipuler les solutions MRTRAVO. Il s’agit d’une illustration interactive, pas d’une réalisation.</p></section>
+  <section class="wrap" style="padding-bottom:var(--s5)">
+    <div class="show" data-showroom data-mode="full">
+      <div>
+        <div class="stage" data-stage>
+          <div class="poster" data-poster><Art kind="poster" />
+            <div><h2 style="font-size:1.6rem">Lancer le showroom 3D</h2>
+              <p style="color:var(--dmuted)">La scène se charge à la demande pour ne pas ralentir le site. Prévoyez une connexion correcte ; sur téléphone, la qualité s’adapte automatiquement.</p>
+              <button class="btn btn--y" type="button" data-launch>Lancer le showroom</button>
+              <p data-msg role="status" style="color:var(--dmuted);font-size:.92rem;margin-top:1rem"></p></div></div>
+        </div>
+        <p class="muted" style="font-size:.9rem;margin-top:.8rem">Souris : glisser pour tourner, clic droit ou Maj pour déplacer, molette pour zoomer. Tactile : un doigt pour tourner, deux doigts pour zoomer et déplacer. Clavier : flèches, Z Q S D ou W A S D, + et −, R pour recentrer, F pour le plein écran.</p>
+      </div>
+      <div><ShowroomControls full /></div>
+    </div>
+  </section>
+  <section class="sec dark"><div class="wrap cols2">
+    <div><p class="eyebrow">Alternative textuelle</p><h2>Ce que contient le showroom</h2>
+      <p class="muted">Les mêmes commandes sont disponibles dans le panneau, utilisables au clavier, sans passer par la scène.</p></div>
+    <ul class="list" style="color:var(--dmuted)">
+      <li><strong style="color:#fff">Pergola bioclimatique :</strong> lames orientables de 0 à 80°, finition de la structure, éclairage LED RGB réglable, stores latéraux gauche et droit.</li>
+      <li><strong style="color:#fff">Baie coulissante :</strong> quatre vantaux sur deux rails, cadre aluminium ou bois.</li>
+      <li><strong style="color:#fff">Véranda aluminium :</strong> panneaux coulissants et choix de la teinte du cadre.</li>
+      <li><strong style="color:#fff">Véranda bois :</strong> panneaux coulissants et finitions chêne clair, naturel ou noyer.</li>
+      <li><strong style="color:#fff">Ambiance :</strong> jour, soirée ou nuit, vitrage clair ou teinté, huit points de vue.</li>
+      <li><strong style="color:#fff">Personnages :</strong> silhouettes provisoires, en attente de modèles 3D réalistes sous licence.</li>
+    </ul>
+  </div></section>
+  <script>import '../scripts/showroom-page.js';</script>
+</Base>

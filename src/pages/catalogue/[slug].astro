@@ -1,0 +1,15 @@
+---
+// Fiches produits : générées uniquement à partir de références réelles (src/data/products.ts).
+// Tant que la liste est vide, aucune page produit n'est créée.
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { products } from '../../data/products';
+export function getStaticPaths() { return products.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const path = `/catalogue/${p.slug}/`;
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Catalogue', href: '/catalogue/' }, { name: p.name, href: path }];
+---
+<Base title={p.name} path={path} crumbs={crumbs} description={p.description}>
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><h1>{p.name}</h1><p class="lead muted">{p.description}</p><a class="btn btn--y" href="/devis/">Demander un devis</a></section>
+</Base>

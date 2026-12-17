@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'À propos', href: '/a-propos/' }];
+---
+<Base title="À propos de MRTRAVO" path="/a-propos/" crumbs={crumbs} description="MRTRAVO est spécialisée dans l’aménagement extérieur : pergolas bioclimatiques et en bois, vérandas, vitrage panoramique, stores motorisés et menuiserie aluminium et bois.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><p class="eyebrow">À propos</p><h1>MRTRAVO, aménagement extérieur et menuiserie</h1></section>
+  <section class="wrap cols2" style="padding-bottom:var(--s6)">
+    <div><p class="lead">MRTRAVO est une entreprise spécialisée dans les solutions d’aménagement extérieur, de pergolas, de vérandas et de menuiserie.</p>
+      <p>Son activité couvre la conception, la fabrication et l’installation de structures et d’ouvrages en aluminium et en bois, adaptés à chaque projet.</p>
+      <p class="muted">L’histoire de l’entreprise, ses équipes et ses réalisations seront présentées ici dès que ces informations auront été fournies.</p></div>
+    <div><h2 style="font-size:1.5rem">Domaines d’activité</h2><ul class="list">
+      <li>Pergolas bioclimatiques en aluminium</li><li>Pergolas en bois</li><li>Vérandas aluminium et bois</li><li>Vitrage panoramique coulissant</li>
+      <li>Fermetures latérales vitrées</li><li>Stores et rideaux latéraux motorisés</li><li>Menuiserie aluminium et menuiserie bois</li><li>Aménagement extérieur personnalisé</li></ul>
+      <a class="btn btn--y" href="/solutions/">Découvrir les solutions</a></div>
+  </section>
+</Base>

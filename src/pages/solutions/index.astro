@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { solutions } from '../../data/solutions';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Solutions', href: '/solutions/' }];
+---
+<Base title="Nos solutions : pergolas, vérandas, vitrage, menuiserie" path="/solutions/" crumbs={crumbs} description="Pergolas bioclimatiques, pergolas bois, vérandas aluminium et bois, vitrage panoramique coulissant, stores motorisés, menuiserie et aménagement extérieur.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><p class="eyebrow">Solutions</p><h1>Nos solutions d’aménagement extérieur</h1>
+    <p class="lead muted">Chaque famille de produits existe en aluminium, en bois, ou associe les deux matériaux. Choisissez une solution pour en comprendre le principe et les options.</p></section>
+  <section class="wrap sec--tight" style="padding-bottom:var(--s6)">
+    <div class="grid grid--sol">
+      {solutions.map((s) => <a class="card card--wide" href={`/solutions/${s.slug}/`} data-reveal><span class="tag">{s.material === 'mixte' ? 'Aluminium · Bois' : s.material}</span><h2 style="font-size:1.35rem;margin:0">{s.title}</h2><p>{s.short}</p><span class="more">Découvrir</span></a>)}
+    </div>
+  </section>
+</Base>

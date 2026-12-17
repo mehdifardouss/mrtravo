@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Art from '../components/Art.astro';
+import ShowroomControls from '../components/ShowroomControls.astro';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Configurateur', href: '/configurateur/' }];
+---
+<Base title="Configurateur de pergola 3D" path="/configurateur/" crumbs={crumbs} description="Configurez votre pergola en 3D : inclinaison des lames, finition, éclairage LED RGB, stores latéraux. Joignez votre configuration à une demande de devis.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead" style="padding-bottom:1.5rem"><p class="eyebrow">Configurateur</p><h1>Configurez votre pergola</h1>
+    <p class="lead muted">Réglez les options, observez le résultat, puis joignez la configuration à votre demande de devis. Aucun prix n’est affiché : le chiffrage se fait sur devis.</p></section>
+  <section class="wrap" style="padding-bottom:var(--s6)">
+    <div class="show" data-showroom data-mode="pergola">
+      <div>
+        <div class="stage" data-stage>
+          <div class="poster" data-poster><Art kind="poster" /><div><h2 style="font-size:1.6rem">Ouvrir le configurateur 3D</h2>
+            <p style="color:var(--dmuted)">La scène se charge à la demande.</p>
+            <button class="btn btn--y" type="button" data-launch>Lancer le configurateur</button>
+            <p data-msg role="status" style="color:var(--dmuted);font-size:.92rem;margin-top:1rem"></p></div></div>
+        </div>
+        <div class="summary" style="margin-top:1.25rem"><h2 style="font-size:1.15rem">Récapitulatif de votre configuration</h2>
+          <ul data-summary><li>Lancez le configurateur pour composer votre pergola.</li></ul>
+          <a class="btn btn--y" href="/devis/" data-quote-link>Demander un devis avec cette configuration</a></div>
+      </div>
+      <div><ShowroomControls /></div>
+    </div>
+  </section>
+  <script>import '../scripts/showroom-page.js';</script>
+</Base>

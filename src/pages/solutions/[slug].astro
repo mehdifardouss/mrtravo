@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { solutions, bySlug } from '../../data/solutions';
+export function getStaticPaths() { return solutions.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const sol = Astro.props.s;
+const path = `/solutions/${sol.slug}/`;
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'Solutions', href: '/solutions/' }, { name: sol.title, href: path }];
+const rel = sol.related.map(bySlug);
+const ld = [{ '@context': 'https://schema.org', '@type': 'Service', name: sol.title, description: sol.description, provider: { '@type': 'Organization', name: 'MRTRAVO' }, serviceType: sol.title }];
+---
+<Base title={sol.title} path={path} crumbs={crumbs} jsonLd={ld} description={sol.description}>
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><p class="eyebrow">{sol.material === 'mixte' ? 'Aluminium · Bois' : sol.material}</p><h1>{sol.h1}</h1><p class="lead muted">{sol.short}</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem"><a class="btn btn--y" href="/devis/">Demander un devis</a>{sol.demo && <a class="btn btn--k" href={`/showroom-3d/?vue=${sol.demo}`}>Voir en 3D</a>}</div></section>
+  <section class="wrap sec--tight">
+    <div class="cols2">
+      <div>{sol.intro.map((p) => <p class="lead" style="font-size:1.12rem">{p}</p>)}</div>
+      <div><h2 style="font-size:1.5rem">Ce que cette solution apporte</h2><ul class="list">{sol.points.map((p) => <li>{p}</li>)}</ul>
+        <h2 style="font-size:1.5rem">À définir avec votre projet</h2><ul class="list">{sol.choices.map((p) => <li>{p}</li>)}</ul>
+        <p class="muted" style="font-size:.95rem">Les caractéristiques, dimensions, finitions et options sont précisées lors de l’étude de votre projet.</p></div>
+    </div>
+  </section>
+  <section class="sec dark"><div class="wrap">
+    <p class="eyebrow">À voir aussi</p><h2>Solutions associées</h2>
+    <div class="grid grid--sol" style="margin-top:2rem">{rel.map((r) => <a class="card card--wide" style="background:var(--k2);border-color:var(--k3);color:var(--w)" href={`/solutions/${r.slug}/`}><h3>{r.title}</h3><p style="color:var(--dmuted)">{r.short}</p><span class="more">Découvrir</span></a>)}</div>
+  </div></section>
+</Base>

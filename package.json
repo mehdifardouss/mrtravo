@@ -1,0 +1,30 @@
+{
+  "name": "mrtravo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Site commercial MRTRAVO : pergolas, vérandas, vitrage et menuiserie, avec showroom 3D et configurateur.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "make:og": "node scripts/make-og.mjs",
+    "test": "astro build && node scripts/test-api.mjs && node scripts/test-3d.mjs && node scripts/test-site.mjs",
+    "preview:single": "astro build && node scripts/make-preview.mjs preview.html"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/syne": "^5.3.1",
+    "astro": "^7.5.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.2.0",
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

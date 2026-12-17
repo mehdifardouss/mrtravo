@@ -1,0 +1,27 @@
+---
+import { company, telHref, waHref } from '../data/company';
+import { solutions } from '../data/solutions';
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__g">
+      <div>
+        <a class="logo" href="/" style="color:#fff">MRTRAVO<i aria-hidden="true"></i></a>
+        <p class="muted" style="color:var(--dmuted);margin-top:1rem;max-width:28ch">Pergolas, vérandas, vitrage panoramique et menuiserie, en aluminium et en bois.</p>
+        {(company.phone || company.email || company.address) && (
+          <ul style="margin-top:1rem">
+            {company.phone && <li><a href={telHref!}>{company.phone}</a></li>}
+            {waHref && <li><a href={waHref} rel="noopener">WhatsApp</a></li>}
+            {company.email && <li><a href={`mailto:${company.email}`}>{company.email}</a></li>}
+            {company.address && <li>{company.address}</li>}
+          </ul>
+        )}
+      </div>
+      <div><h2>Solutions</h2><ul>{solutions.slice(0, 6).map((s) => <li><a href={`/solutions/${s.slug}/`}>{s.title}</a></li>)}<li><a href="/solutions/">Toutes les solutions</a></li></ul></div>
+      <div><h2>Outils</h2><ul><li><a href="/showroom-3d/">Showroom 3D</a></li><li><a href="/configurateur/">Configurateur de pergola</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/devis/">Demande de devis</a></li></ul></div>
+      <div><h2>Informations</h2><ul><li><a href="/a-propos/">À propos</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/politique-de-confidentialite/">Confidentialité</a></li></ul></div>
+    </div>
+    <div class="ft__b"><span>© {year} {company.name}. Tous droits réservés.</span><span>Les visuels 3D sont des illustrations et ne représentent pas des réalisations.</span></div>
+  </div>
+</footer>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { faq } from '../data/faq';
+const crumbs = [{ name: 'Accueil', href: '/' }, { name: 'FAQ', href: '/faq/' }];
+const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Questions fréquentes" path="/faq/" crumbs={crumbs} jsonLd={ld} description="Réponses aux questions fréquentes sur les pergolas bioclimatiques, vérandas, vitrage panoramique, stores et menuiserie.">
+  <Crumbs items={crumbs} />
+  <section class="wrap pagehead"><p class="eyebrow">FAQ</p><h1>Questions fréquentes</h1></section>
+  <section class="wrap faq" style="padding-bottom:var(--s6);max-width:52rem">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    <p style="margin-top:2rem">Une autre question ? <a href="/contact/">Contactez-nous</a> ou <a href="/devis/">demandez un devis</a>.</p></section>
+</Base>
