@@ -2,7 +2,7 @@
 
 Pergolas bioclimatiques, pergolas bois, vérandas aluminium et bois, vitrage panoramique coulissant, stores motorisés, menuiserie et aménagement extérieur. Site statique rapide (Astro) avec showroom 3D (Three.js) chargé à la demande, configurateur de pergola et demande de devis.
 
-## Démarrage
+## Démarrage de site 
 
 ```bash
 npm install
